@@ -1,11 +1,11 @@
-## **Slit** - modern $PAGER for noisy logs
+# bandwidth
 
 
 The goal is to get **more** from logs than **most** of other pagers can. And to do so in **less** time.
 
 
-Slit supports opening a single file (for now), or reading input from stdin.
-Slit is runs in terminal mode, writing directly to the screen, without cluttering the terminal buffer by all the logs you are reading.
+bandwidth supports opening a single file (for now), or reading input from stdin.
+bandwidth is runs in terminal mode, writing directly to the screen, without cluttering the terminal buffer by all the logs you are reading.
 
 ### Live demo
 ![Live demo](https://habrastorage.org/files/a64/704/82b/a6470482b6b04f548998b57df088ebb6.gif)
@@ -14,10 +14,10 @@ Slit is runs in terminal mode, writing directly to the screen, without clutterin
 The best way is to get **Go** on your system and compile yourself. It's easier then it sounds:
 - download and install from https://golang.org/dl/  
 - make sure that you got `$GOPATH/bin` in your `PATH`.
-- `go get github.com/tigrawap/slit/cmd/slit`
+- `go get github.com/tigrawap/bandwidth/cmd/bandwidth`
 - done!
 
-If you prefer pre-built binaries, head over to the releases page - https://github.com/tigrawap/slit/releases.
+If you prefer pre-built binaries, head over to the releases page - https://github.com/tigrawap/bandwidth/releases.
 Keep in mind however they might be some commits behind master branch.
   
 
@@ -66,7 +66,7 @@ To switch between modes press `CTRL + /` in search/filter input.
 
 ### Command line arguments
 - `--always-term` - Always opens in term mode, even if output is short
-- `--debug` - Enables debug messages, written to /tmp/slit.log
+- `--debug` - Enables debug messages, written to /tmp/bandwidth.log
 - `--filters=nginx_php_errors` - Specifies path to the file containing predefined filters or inline filters separated by semicolon *(see "Filters" section)*
 - `--follow -f` - Follow file/stdin. All filters are applied to new data
 When navigating up from the end, following will be stopped and resumed on navigating to the end(shift+g) or just by scrolling down till the end
@@ -120,7 +120,7 @@ You can also add semicolon separated inline filters in the argument `--filters` 
 should also be separated by semicolon). E.g.
 
 ```
-$ slit --filters="nginx_php_errors;-debug.php;+WARN" /var/log/nginx/error.log
+$ bandwidth --filters="nginx_php_errors;-debug.php;+WARN" /var/log/nginx/error.log
 ```
 
 will apply filters from file "nginx\_php\_errors" and then remove lines without substring "debug.php" and add the lines  
