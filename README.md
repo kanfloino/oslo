@@ -1,4 +1,4 @@
-# sota
+# oslo
 
 
 The goal is to get **more** from logs than **most** of other pagers can. And to do so in **less** time.
